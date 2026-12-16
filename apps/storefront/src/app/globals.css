@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette */
+  --brand-green: #1B4332;        /* rgb(27, 67, 50) - Primary Brand */
+  --brand-moss: #2D5A27;         /* rgb(45, 90, 39) - Secondary / Hover */
+  --burnished-gold: #C5A059;      /* rgb(197, 160, 89) - Accent */
+  --soft-alabaster: #FAF8F5;      /* rgb(250, 248, 245) - Main Background */
+  --warm-sand: #F0ECE1;           /* rgb(240, 236, 225) - Card Background */
+  --charcoal-green: #1C2420;      /* rgb(28, 36, 32) - Body Text */
+
+  /* Derived Tints & Borders */
+  --brand-green-deep: #133124;
+  --brand-green-tint: rgba(27, 67, 50, 0.08);
+  --gold-tint: rgba(197, 160, 89, 0.16);
+  --border-subtle: rgba(27, 67, 50, 0.14);
+  --border-strong: rgba(27, 67, 50, 0.28);
+  --text-muted: rgba(28, 36, 32, 0.68);
+  --sale-crimson: #8B2E2E;
+
+  /* Shadows & Radii */
+  --shadow-soft: 0 10px 30px rgba(27, 67, 50, 0.07);
+  --shadow-elevated: 0 20px 50px rgba(19, 49, 36, 0.16);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --container-max: 1280px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--soft-alabaster);
+  color: var(--charcoal-green);
+}
+
+body {
+  margin: 0;
+  background-color: var(--soft-alabaster);
+  color: var(--charcoal-green);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+  color: var(--brand-green);
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a[href],
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:where(a[href], button:not(:disabled), input, select, textarea):focus-visible {
+  outline: 3px solid var(--burnished-gold);
+  outline-offset: 3px;
+}
+
+:where(a[href], button:not(:disabled)):active {
+  filter: brightness(0.92);
+}
+
+::selection {
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

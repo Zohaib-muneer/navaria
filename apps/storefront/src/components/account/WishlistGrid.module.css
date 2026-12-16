@@ -1,0 +1,124 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.25rem;
+}
+
+.empty {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--brand-green-tint);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.shopLink {
+  display: inline-block;
+  margin-top: 0.85rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  box-shadow: 0 8px 22px rgba(27, 67, 50, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.imageWrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #f4eee4;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.025);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.4rem;
+  padding: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--brand-green);
+  text-decoration: none;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #57534e;
+  flex: 1;
+}
+
+.price {
+  margin-top: 0.3rem;
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.viewBtn {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+}
+
+.removeBtn {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #44403c;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.removeBtn:hover {
+  border-color: #991b1b;
+  color: #991b1b;
+}

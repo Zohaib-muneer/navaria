@@ -1,0 +1,62 @@
+.box {
+  background-color: var(--warm-sand);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal-green);
+}
+
+.valueTag {
+  color: var(--brand-green);
+}
+
+.track {
+  height: 8px;
+  background-color: rgba(27, 67, 50, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-green) 0%, var(--burnished-gold) 100%);
+}
+
+.tagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.25rem;
+}
+
+.tag {
+  font-size: 0.74rem;
+  background-color: var(--soft-alabaster);
+  border: 1px solid var(--border-subtle);
+  color: var(--brand-green);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-weight: 500;
+}

@@ -1,0 +1,195 @@
+.card {
+  position: relative;
+  background-color: var(--warm-sand);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: 0 12px 28px rgba(27, 67, 50, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--burnished-gold);
+  box-shadow: 0 20px 40px rgba(27, 67, 50, 0.16);
+}
+
+.card:has(.cardCoverLink:active) {
+  border-color: var(--burnished-gold);
+  box-shadow: 0 20px 40px rgba(27, 67, 50, 0.16);
+}
+
+/* Makes the entire card clickable */
+.cardCoverLink {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  z-index: 1;
+}
+
+.topBadges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.categoryPill {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--brand-green);
+  background-color: var(--soft-alabaster);
+  border: 1px solid var(--border-subtle);
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+}
+
+.dealBadge {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--brand-green);
+  color: var(--burnished-gold);
+}
+
+.regularBadge {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.visualBox {
+  background-color: var(--soft-alabaster);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  padding: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.alcoholFreeTag {
+  position: absolute;
+  bottom: 0.55rem;
+  right: 0.55rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--brand-moss);
+  background-color: rgba(45, 90, 39, 0.1);
+  border-radius: 999px;
+  padding: 0.18rem 0.5rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--charcoal-green);
+  font-weight: 600;
+}
+
+.titleHeading {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.42rem;
+  font-weight: 600;
+  color: var(--brand-green);
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notesLine {
+  font-size: 0.76rem;
+  color: var(--brand-green);
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.priceNow {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brand-green);
+}
+
+.priceWas {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-left: 0.35rem;
+}
+
+.volumeHint {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.quickAddBtn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  border: 1px solid var(--brand-green);
+  border-radius: 999px;
+  padding: 0.52rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.quickAddBtn:is(:hover, :focus-visible, :active) {
+  background-color: var(--brand-moss);
+  border-color: var(--brand-moss);
+  transform: scale(1.04);
+}

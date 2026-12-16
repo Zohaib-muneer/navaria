@@ -1,0 +1,86 @@
+.shopPage {
+  padding: 2.5rem 1.5rem 5rem;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.headerBanner {
+  background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-moss) 100%);
+  color: var(--soft-alabaster);
+  border-radius: var(--radius-lg);
+  padding: 2.75rem 2.5rem;
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  box-shadow: var(--shadow-elevated);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--burnished-gold);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  color: var(--soft-alabaster);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 600px;
+  color: rgba(250, 248, 245, 0.85);
+  font-size: 0.98rem;
+}
+
+.promoPill {
+  background-color: rgba(250, 248, 245, 0.12);
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.promoPill strong {
+  color: var(--burnished-gold);
+  display: block;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .shopPage {
+    padding: 1.5rem 1rem 4rem;
+  }
+  .headerBanner {
+    padding: 1.85rem 1.35rem;
+  }
+}
+
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brand-green);
+  margin-bottom: 1rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.backLink:is(:hover, :focus-visible, :active) {
+  color: var(--brand-moss);
+  transform: translateX(-3px);
+}

@@ -1,0 +1,221 @@
+.logoRoot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.variantNavbar {
+  flex-direction: row;
+  gap: 0.7rem;
+}
+
+.variantFull {
+  flex-direction: column;
+  text-align: center;
+  gap: 0.8rem;
+}
+
+.heroFrame {
+  background: radial-gradient(
+    circle at 50% 38%,
+    rgba(45, 90, 39, 0.44) 0%,
+    rgba(27, 67, 50, 0.96) 64%,
+    #10291e 100%
+  );
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  border-radius: 22px;
+  padding: 1.9rem 2.6rem;
+  box-shadow: 0 24px 52px rgba(16, 41, 30, 0.34);
+}
+
+.bottleWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.bottleNavbar {
+  width: 46px;
+  height: 46px;
+}
+
+.bottleHero {
+  width: 156px;
+  height: 156px;
+}
+
+.bottleFooter {
+  width: 94px;
+  height: 94px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Spray Mist Overlay Positioned From Atomizer Nozzle Onto Text */
+.sprayLayerNavbar {
+  position: absolute;
+  left: 30px;
+  top: -2px;
+  width: 175px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.sprayLayerFull {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 260px;
+  height: 220px;
+  margin-left: -130px;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.sprayLayerFooter {
+  top: 14px;
+  width: 200px;
+  height: 165px;
+  margin-left: -100px;
+}
+
+/* Editorial Two-Tier Wordmark */
+.wordmark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  z-index: 2;
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.wordmarkFull {
+  align-items: center;
+}
+
+.primaryName {
+  position: relative;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--brand-green);
+}
+
+.primaryNavbar {
+  font-size: 1.24rem;
+  letter-spacing: 0.24em;
+}
+
+.primaryFull {
+  font-size: 1.75rem;
+  letter-spacing: 0.3em;
+}
+
+.primaryDark {
+  color: var(--soft-alabaster);
+}
+
+/* Gold Mist Sheen Passing Over Wordmark When Sprayed */
+.textMistSheen {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(197, 160, 89, 0.14) 30%,
+    rgba(234, 208, 141, 0.55) 50%,
+    rgba(197, 160, 89, 0.14) 70%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.subRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.28rem;
+  width: 100%;
+}
+
+.subRowFull {
+  justify-content: center;
+  margin-top: 0.45rem;
+}
+
+.hairline {
+  flex: 1;
+  min-width: 14px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--burnished-gold), rgba(197, 160, 89, 0.25));
+  transform-origin: left center;
+}
+
+.hairlineLeft {
+  background: linear-gradient(270deg, var(--burnished-gold), rgba(197, 160, 89, 0.2));
+  transform-origin: right center;
+}
+
+.secondaryLabel {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--burnished-gold);
+  white-space: nowrap;
+}
+
+.secondaryFull {
+  font-size: 0.64rem;
+  letter-spacing: 0.38em;
+}
+
+@media (max-width: 1200px) {
+  .variantNavbar .hairline {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .bottleNavbar {
+    width: 40px;
+    height: 40px;
+  }
+  .sprayLayerNavbar {
+    left: 26px;
+    width: 135px;
+    height: 44px;
+  }
+  .primaryNavbar {
+    font-size: 1.02rem;
+    letter-spacing: 0.16em;
+  }
+  .secondaryLabel {
+    font-size: 0.5rem;
+    letter-spacing: 0.24em;
+  }
+  .bottleHero {
+    width: 132px;
+    height: 132px;
+  }
+}

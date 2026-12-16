@@ -1,0 +1,104 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.authLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid rgba(197, 160, 89, 0.65);
+  border-radius: 999px;
+  background: rgba(250, 248, 245, 0.72);
+  color: var(--brand-green);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--brand-green);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.triggerAvatar {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--brand-green);
+  color: var(--soft-alabaster);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+
+.triggerName {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 50;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 45px rgba(27, 67, 50, 0.14);
+}
+
+.menuHeader {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+  font-size: 0.8rem;
+  color: #57534e;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.9rem;
+  color: #1c1917;
+  font-size: 0.86rem;
+  text-decoration: none;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.menuItem:hover {
+  background-color: #f3ece1;
+}
+
+@media (max-width: 1180px) {
+  .wrapper {
+    display: none;
+  }
+}

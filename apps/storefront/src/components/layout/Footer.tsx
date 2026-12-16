@@ -1,0 +1,103 @@
+import Link from 'next/link';
+import { Mail, Phone, Clock, MapPin } from 'lucide-react';
+import styles from './Footer.module.css';
+import { STORE_INFO, STORE_LOCATIONS } from '@/data/products';
+import CurrentYear from './CurrentYear';
+
+export default function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
+        <div>
+          <h2 className={styles.brandTitle}>NAVARIA</h2>
+          <p className={styles.brandCopy}>
+            Small-batch Eau de Parfums, 100% pure alcohol-free attar oils, and bespoke
+            layering rituals steeped in botanical heritage.
+          </p>
+          <div className={styles.contactList}>
+            <a href={`mailto:${STORE_INFO.email}`} className={styles.contactRow}>
+              <Mail size={15} />
+              <span>{STORE_INFO.email}</span>
+            </a>
+            <a href="tel:+923008456621" className={styles.contactRow}>
+              <Phone size={15} />
+              <span>WhatsApp &amp; Concierge: {STORE_INFO.whatsapp}</span>
+            </a>
+            <span className={styles.contactRow}>
+              <Clock size={15} />
+              <span>{STORE_INFO.supportHours}</span>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h3 className={styles.colTitle}>Collections</h3>
+          <ul className={styles.linkList}>
+            <li>
+              <Link href="/shop">All Fragrances &amp; Oils</Link>
+            </li>
+            <li>
+              <Link href="/shop?category=oil">Pure Perfume Oils (Attars)</Link>
+            </li>
+            <li>
+              <Link href="/shop?category=fragrance">Extraits &amp; Eau de Parfums</Link>
+            </li>
+            <li>
+              <Link href="/shop?tier=sale">Seasonal Markdowns</Link>
+            </li>
+            <li>
+              <Link href="/shop?tier=deal">Layering Duo Deals</Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className={styles.colTitle}>Client Privileges</h3>
+          <ul className={styles.linkList}>
+            <li>
+              <Link href="/products/mongia-discovery-wardrobe">
+                6-Piece Discovery Coffret (Rs 25 Credit)
+              </Link>
+            </li>
+            <li>
+              <Link href="/products/royal-layering-duo-deal">
+                Royal Oil + Extrait Bundle (Save Rs 53)
+              </Link>
+            </li>
+            <li>
+              <Link href="/#craft">Oil + Spray Layering Guide</Link>
+            </li>
+            <li>
+              <Link href="/#boutiques">Bespoke Flacon Engraving</Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className={styles.colTitle}>Boutique Salons</h3>
+          {STORE_LOCATIONS.map((loc) => (
+            <div key={loc.id} className={styles.locationCard}>
+              <strong>
+                <MapPin size={13} style={{ display: 'inline', marginRight: 4 }} />
+                {loc.city} — {loc.name}
+              </strong>
+              <span className={styles.locationMeta}>{loc.address}</span>
+              <span className={styles.locationMeta}>
+                {loc.hours} • {loc.phone}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.bottomBar}>
+        <span>
+          © <CurrentYear /> Navaria Fragrances. All rights reserved.
+        </span>
+        <span className={styles.goldNote}>
+          Use Code NAVARIA15 (15% Off) • Complimentary Sample Over Rs 110
+        </span>
+      </div>
+    </footer>
+  );
+}

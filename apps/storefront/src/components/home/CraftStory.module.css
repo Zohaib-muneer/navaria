@@ -1,0 +1,184 @@
+.section {
+  background-color: var(--warm-sand);
+  border-top: 1px solid var(--border-subtle);
+  padding: 4.5rem 1.5rem;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.craftGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--burnished-gold);
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+}
+
+.lead {
+  margin: 0 0 1.4rem;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stepCard {
+  background-color: var(--soft-alabaster);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.stepNum {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--burnished-gold);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stepCard h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.stepCard p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.boutiquesHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.contactPill {
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contactPill strong {
+  color: var(--burnished-gold);
+}
+
+.storeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.storeCard {
+  background-color: var(--soft-alabaster);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.storeCard:is(:hover, :active) {
+  border-color: var(--burnished-gold);
+  transform: translateY(-3px);
+}
+
+.cityBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--burnished-gold);
+}
+
+.flagshipTag {
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+
+.storeCard h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.storeDetail {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.servicesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.serviceTag {
+  font-size: 0.72rem;
+  background-color: var(--warm-sand);
+  color: var(--brand-green);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .craftGrid,
+  .stepsGrid,
+  .storeGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .section {
+    padding: 3rem 1rem;
+  }
+}

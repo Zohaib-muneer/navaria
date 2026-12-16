@@ -1,0 +1,19 @@
+.wrapper {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 6vw, 4.5rem) 1.25rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(197, 160, 89, 0.16), transparent 22rem),
+    radial-gradient(circle at 85% 80%, rgba(27, 67, 50, 0.08), transparent 24rem),
+    var(--soft-alabaster);
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    min-height: calc(100vh - 110px);
+    align-items: flex-start;
+    padding: 1rem 0.75rem 2.5rem;
+  }
+}

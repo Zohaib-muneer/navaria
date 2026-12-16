@@ -1,0 +1,811 @@
+/* =========================================================
+   Global Random Ambient Spraying Bottle Background Layer
+   ========================================================= */
+.ambientOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.ambientSpot {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  pointer-events: none;
+}
+
+.ambientFlacon {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 12px 24px rgba(27, 67, 50, 0.16));
+}
+
+.ambientPlume {
+  position: absolute;
+  left: 72px;
+  top: -32px;
+  width: 420px;
+  height: 240px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* =========================================================
+   Transparent Frosted-Glass Navbar Shell
+   ========================================================= */
+.wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.announcement {
+  background: rgba(27, 67, 50, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--soft-alabaster);
+  font-size: 0.76rem;
+  padding: 0.42rem 1rem;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.announcementText {
+  text-align: center;
+  letter-spacing: 0.025em;
+  display: inline-block;
+}
+
+.announcementText strong {
+  color: var(--burnished-gold);
+}
+
+.navbar {
+  background-color: transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.18);
+  padding: 0.65rem 1.5rem;
+  transition:
+    padding 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.navbarScrolled {
+  padding: 0.5rem 1.5rem;
+  background-color: rgba(250, 248, 245, 0.58);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: rgba(197, 160, 89, 0.42);
+  box-shadow: 0 10px 30px rgba(19, 49, 36, 0.08);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-height: 46px;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Navaria Spraying Perfume Bottle Logo
+   ========================================================= */
+.logoRoot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logoNavbar {
+  flex-direction: row;
+  gap: 0.7rem;
+}
+
+.logoFull {
+  flex-direction: column;
+  text-align: center;
+  gap: 0.8rem;
+}
+
+.logoHeroFrame {
+  background: radial-gradient(
+    circle at 50% 38%,
+    rgba(45, 90, 39, 0.44) 0%,
+    rgba(27, 67, 50, 0.96) 64%,
+    #10291e 100%
+  );
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  border-radius: 22px;
+  padding: 1.9rem 2.6rem;
+  box-shadow: 0 24px 52px rgba(16, 41, 30, 0.34);
+}
+
+.bottleWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.bottleNavbar {
+  width: 46px;
+  height: 46px;
+}
+
+.bottleHero {
+  width: 156px;
+  height: 156px;
+}
+
+.bottleFooter {
+  width: 94px;
+  height: 94px;
+}
+
+.bottleSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sprayLayerNavbar {
+  position: absolute;
+  left: 30px;
+  top: -2px;
+  width: 175px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.sprayLayerFull {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 260px;
+  height: 220px;
+  margin-left: -130px;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.sprayLayerFooter {
+  top: 14px;
+  width: 200px;
+  height: 165px;
+  margin-left: -100px;
+}
+
+.wordmark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  z-index: 2;
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.wordmarkFull {
+  align-items: center;
+}
+
+.primaryName {
+  position: relative;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--brand-green);
+}
+
+.primaryNavbar {
+  font-size: 1.2rem;
+  letter-spacing: 0.22em;
+}
+
+.primaryFull {
+  font-size: 1.75rem;
+  letter-spacing: 0.3em;
+}
+
+.primaryDark {
+  color: var(--soft-alabaster);
+}
+
+.textMistSheen {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(197, 160, 89, 0.14) 30%,
+    rgba(234, 208, 141, 0.55) 50%,
+    rgba(197, 160, 89, 0.14) 70%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.subRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.26rem;
+  width: 100%;
+}
+
+.subRowFull {
+  justify-content: center;
+  margin-top: 0.45rem;
+}
+
+.hairline {
+  flex: 1;
+  min-width: 14px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--burnished-gold), rgba(197, 160, 89, 0.25));
+  transform-origin: left center;
+}
+
+.hairlineLeft {
+  background: linear-gradient(270deg, var(--burnished-gold), rgba(197, 160, 89, 0.2));
+  transform-origin: right center;
+}
+
+.secondaryLabel {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--burnished-gold);
+  white-space: nowrap;
+}
+
+.secondaryFull {
+  font-size: 0.64rem;
+  letter-spacing: 0.38em;
+}
+
+/* =========================================================
+   Center Navigation Pill Rail & Mega Menus
+   ========================================================= */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  background-color: rgba(250, 248, 245, 0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  padding: 0.22rem;
+  border-radius: 999px;
+}
+
+.navItemWrap {
+  position: relative;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--charcoal-green);
+  z-index: 1;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.navLink:is(:hover, :focus-visible, :active) {
+  color: var(--brand-green);
+}
+
+.navLinkActive {
+  color: var(--soft-alabaster);
+  font-weight: 600;
+}
+
+.navLinkActive:is(:hover, :focus-visible, :active) {
+  color: var(--soft-alabaster);
+}
+
+.activePillBg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-moss) 100%);
+  border: 1px solid rgba(197, 160, 89, 0.58);
+  box-shadow: 0 4px 12px rgba(27, 67, 50, 0.2);
+  z-index: -1;
+}
+
+.dealBadge {
+  font-size: 0.58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: var(--burnished-gold);
+  color: var(--charcoal-green);
+  padding: 0.1rem 0.38rem;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.megaPos {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  z-index: 70;
+}
+
+.megaDropdown {
+  width: 100%;
+  background-color: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(197, 160, 89, 0.58);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  box-shadow: 0 20px 44px rgba(19, 49, 36, 0.18);
+  transform-origin: top center;
+}
+
+.megaHeader {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--burnished-gold);
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.38rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.megaList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.megaLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.46rem 0.58rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.megaLink:is(:hover, :focus-visible, :active) {
+  background-color: rgba(240, 236, 225, 0.78);
+  transform: translateX(3px);
+}
+
+.megaTitle {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--brand-green);
+}
+
+.megaSub {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   Right Action Cluster & Trays
+   ========================================================= */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(250, 248, 245, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 160, 89, 0.38);
+  color: var(--brand-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.iconBtn:is(:hover, :focus-visible, :active) {
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  border-color: var(--brand-green);
+}
+
+.sommelierBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  min-height: 44px;
+  background-color: rgba(250, 248, 245, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--brand-green);
+  border: 1px solid rgba(197, 160, 89, 0.65);
+  border-radius: 999px;
+  padding: 0.44rem 0.78rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.sommelierBtn:is(:hover, :focus-visible, :active) {
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  border-color: var(--brand-green);
+}
+
+.cartBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  background: linear-gradient(135deg, rgba(27, 67, 50, 0.92) 0%, rgba(45, 90, 39, 0.92) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--soft-alabaster);
+  border: 1px solid rgba(197, 160, 89, 0.58);
+  border-radius: 999px;
+  padding: 0.44rem 0.82rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(27, 67, 50, 0.18);
+}
+
+.cartSubtotal {
+  font-size: 0.73rem;
+  color: rgba(250, 248, 245, 0.86);
+  border-left: 1px solid rgba(250, 248, 245, 0.28);
+  padding-left: 0.4rem;
+}
+
+.cartBadge {
+  background-color: var(--burnished-gold);
+  color: var(--charcoal-green);
+  font-size: 0.7rem;
+  font-weight: 800;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchTray {
+  background-color: rgba(250, 248, 245, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.42);
+  padding: 0.72rem 1.5rem;
+  overflow: hidden;
+}
+
+.searchTrayInner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.searchInputWrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  background-color: rgba(250, 248, 245, 0.92);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.54rem 1rem 0.54rem 2.45rem;
+  font-size: 0.88rem;
+  color: var(--charcoal-green);
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: var(--burnished-gold);
+}
+
+.searchGoBtn {
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  border: none;
+  border-radius: 999px;
+  padding: 0.54rem 1.15rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.mobileMenuBtn {
+  display: none;
+  background-color: rgba(250, 248, 245, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 160, 89, 0.38);
+  color: var(--brand-green);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileDrawer {
+  background-color: rgba(250, 248, 245, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--burnished-gold);
+  padding: 0.95rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: 0 18px 36px rgba(19, 49, 36, 0.16);
+  overflow: hidden;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-green);
+  padding: 0.62rem 0.8rem;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(240, 236, 225, 0.72);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.mobileFooterRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.mobileSignIn,
+.mobileAccountPanel {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  padding: 0.72rem 0.82rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--brand-green);
+  color: var(--soft-alabaster);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mobileAccountPanel {
+  align-items: flex-start;
+  flex-direction: column;
+  background:
+    linear-gradient(135deg, rgba(197, 160, 89, 0.12), transparent),
+    rgba(255, 255, 255, 0.96);
+  color: var(--charcoal-green);
+  text-transform: none;
+}
+
+.mobileAccountName,
+.mobileAccountEmail {
+  display: block;
+}
+
+.mobileAccountName {
+  color: var(--brand-green);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.05rem;
+  text-transform: none;
+}
+
+.mobileAccountEmail {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.mobileAccountActions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.mobileAccountActions a,
+.mobileAccountActions button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--soft-alabaster);
+  color: var(--brand-green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
+  .logoNavbar .hairline {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .navLinks {
+    display: none;
+  }
+  .mobileMenuBtn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .ambientSpot,
+  .ambientFlacon {
+    width: 82px;
+    height: 82px;
+  }
+  .ambientPlume {
+    left: 52px;
+    top: -22px;
+    width: 260px;
+    height: 165px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar,
+  .navbarScrolled {
+    padding: 0.54rem 0.9rem;
+  }
+  .sommelierBtn {
+    display: none;
+  }
+  .cartSubtotal {
+    display: none;
+  }
+  .cartBtn {
+    padding: 0.42rem 0.7rem;
+  }
+  .bottleNavbar {
+    width: 40px;
+    height: 40px;
+  }
+  .sprayLayerNavbar {
+    left: 26px;
+    width: 135px;
+    height: 44px;
+  }
+  .primaryNavbar {
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+  }
+  .secondaryLabel {
+    font-size: 0.5rem;
+    letter-spacing: 0.22em;
+  }
+  .bottleHero {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar,
+  .navbarScrolled {
+    padding-inline: 0.5rem;
+  }
+  .inner {
+    gap: 0.4rem;
+  }
+  .logoNavbar {
+    gap: 0.35rem;
+  }
+  .bottleNavbar {
+    width: 34px;
+    height: 34px;
+  }
+  .primaryNavbar {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+  .secondaryLabel {
+    display: none;
+  }
+  .actions {
+    gap: 0.25rem;
+  }
+  .cartBtn {
+    padding-inline: 0.45rem;
+  }
+  .cartLabel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientOverlay {
+    display: none;
+  }
+}

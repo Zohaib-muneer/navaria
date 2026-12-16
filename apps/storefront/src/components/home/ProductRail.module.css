@@ -1,0 +1,411 @@
+.section {
+  padding: 4.5rem 1.5rem;
+  background-color: var(--soft-alabaster);
+  overflow-x: clip;
+}
+
+.sectionSand {
+  background-color: var(--warm-sand);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--burnished-gold);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 600px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.arrowGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.arrowBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--soft-alabaster);
+  color: var(--brand-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.arrowBtn:is(:hover, :focus-visible, :active):not(:disabled) {
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  border-color: var(--brand-green);
+  transform: scale(1.08);
+}
+
+.arrowBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--brand-green);
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.viewAll:is(:hover, :focus-visible, :active) {
+  background-color: var(--brand-moss);
+  border-color: var(--brand-moss);
+  transform: translateY(-2px);
+}
+
+/* Shared 3D Vanishing-Point Viewport */
+.railViewport {
+  position: relative;
+  perspective: 1450px;
+  perspective-origin: 50% 44%;
+}
+
+/* Soft Left/Right Vignette Edges for 3D Depth */
+.railViewport::before,
+.railViewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 24px;
+  width: 56px;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.railViewport::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--soft-alabaster) 0%, transparent 100%);
+}
+
+.railViewport::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--soft-alabaster) 0%, transparent 100%);
+}
+
+.sectionSand .railViewport::before {
+  background: linear-gradient(90deg, var(--warm-sand) 0%, transparent 100%);
+}
+
+.sectionSand .railViewport::after {
+  background: linear-gradient(270deg, var(--warm-sand) 0%, transparent 100%);
+}
+
+.horizontalTrack {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 1.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Center-pad first and last cards so every card glides into the 3D center spotlight */
+  padding: 2rem max(1.5rem, calc(50% - 175px)) 3.25rem;
+  cursor: grab;
+  user-select: none;
+  scrollbar-width: none;
+  transform-style: preserve-3d;
+}
+
+.horizontalTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontalTrackDragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.cardSlot {
+  position: relative;
+  flex: 0 0 340px;
+  scroll-snap-align: center;
+  display: flex;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.cardInnerTilt {
+  position: relative;
+  width: 100%;
+  display: flex;
+  transform-style: preserve-3d;
+  border-radius: var(--radius-md);
+}
+
+.cardInnerTilt > * {
+  width: 100%;
+}
+
+/* Realistic Light Sheen Overlay Driven by 3D Scroll Angle */
+.sheenOverlay {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  z-index: 8;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 250, 238, 0.35) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Realistic 3D Contact Shadow Beneath Floating Card */
+.floorShadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -24px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(19, 49, 36, 0.34) 0%,
+    rgba(19, 49, 36, 0.08) 55%,
+    transparent 75%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* End-of-Rail 3D "Explore More" Portal Card */
+.exploreSlot {
+  position: relative;
+  flex: 0 0 310px;
+  scroll-snap-align: center;
+  display: flex;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.exploreCard {
+  width: 100%;
+  background: radial-gradient(circle at top right, rgba(197, 160, 89, 0.32), transparent 55%),
+    linear-gradient(155deg, #133124 0%, var(--brand-green) 50%, var(--brand-moss) 100%);
+  color: var(--soft-alabaster);
+  border: 1.5px solid rgba(197, 160, 89, 0.72);
+  border-radius: var(--radius-md);
+  padding: 2.15rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: 0 24px 48px rgba(19, 49, 36, 0.25);
+}
+
+.exploreEyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--burnished-gold);
+  font-weight: 700;
+}
+
+.exploreHeading {
+  margin: 0.5rem 0 0.55rem;
+  color: var(--soft-alabaster);
+  font-size: 1.85rem;
+  line-height: 1.12;
+}
+
+.exploreCopy {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(250, 248, 245, 0.86);
+}
+
+.exploreCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--burnished-gold);
+  color: var(--charcoal-green);
+  border-radius: 999px;
+  padding: 0.78rem 1.25rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* Bottom Progress, Dots & Counter */
+.footerControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.dotsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dotBtn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+.dotBtn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: rgba(27, 67, 50, 0.22);
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.dotBtnActive {
+  width: 44px;
+}
+
+.dotBtnActive::before {
+  width: 24px;
+  background-color: var(--burnished-gold);
+}
+
+.progressWrap {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(27, 67, 50, 0.14);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--brand-green) 0%, var(--burnished-gold) 100%);
+  border-radius: 999px;
+}
+
+.counterLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand-green);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .horizontalTrack {
+    padding: 1.75rem max(1rem, calc(50% - 148px)) 2.85rem;
+  }
+  .cardSlot {
+    flex: 0 0 296px;
+  }
+  .exploreSlot {
+    flex: 0 0 264px;
+  }
+  .railViewport::before,
+  .railViewport::after {
+    width: 24px;
+  }
+}
+
+@media (max-width: 540px) {
+  .section {
+    padding: 3rem 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .horizontalTrack {
+      scroll-behavior: auto;
+    }
+
+    .cardSlot,
+    .exploreSlot,
+    .cardInnerTilt {
+      transform: none !important;
+    }
+  }
+  .header {
+    padding: 0 0.35rem;
+  }
+  .horizontalTrack {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+  .cardSlot {
+    flex: 0 0 82vw;
+  }
+  .exploreSlot {
+    flex: 0 0 76vw;
+  }
+  .arrowGroup {
+    display: none;
+  }
+  .dotsRow {
+    display: none;
+  }
+}

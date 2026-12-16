@@ -1,0 +1,148 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  box-shadow: 0 8px 22px rgba(27, 67, 50, 0.05);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.label {
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.defaultBadge {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--gold-tint);
+  border-radius: 999px;
+  background-color: rgba(197, 160, 89, 0.12);
+  color: var(--brand-green-deep);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lines {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #44403c;
+}
+
+.cardActions {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(28, 25, 23, 0.08);
+}
+
+.textBtn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #8c6d46;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.deleteBtn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #991b1b;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.formSection {
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(250, 248, 245, 0.75);
+}
+
+.formTitle {
+  margin: 0 0 1rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.4rem;
+  color: #1c1917;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.input {
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.input:focus {
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px var(--brand-green-tint);
+  outline: none;
+}
+
+.fullSpan {
+  grid-column: 1 / -1;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: #44403c;
+}
+
+.submitBtn {
+  padding: 0.82rem 1.3rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.error {
+  margin-bottom: 0.85rem;
+  color: #991b1b;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}

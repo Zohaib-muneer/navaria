@@ -1,0 +1,127 @@
+.footer {
+  background-color: var(--warm-sand);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--charcoal-green);
+  padding: 4rem 1.5rem 2rem;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1fr 1.2fr;
+  gap: 2.5rem;
+}
+
+.brandTitle {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--brand-green);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.5rem;
+}
+
+.brandCopy {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 1.25rem;
+  max-width: 320px;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+}
+
+.contactRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--brand-green);
+  font-weight: 500;
+}
+
+.colTitle {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--brand-green);
+  margin: 0 0 0.9rem;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.linkList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.linkList a:is(:hover, :focus-visible, :active) {
+  color: var(--brand-moss);
+}
+
+.locationCard {
+  background-color: var(--soft-alabaster);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.82rem;
+}
+
+.locationCard strong {
+  color: var(--brand-green);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.locationMeta {
+  color: var(--text-muted);
+  display: block;
+  line-height: 1.45;
+}
+
+.bottomBar {
+  max-width: var(--container-max);
+  margin: 2.75rem auto 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.goldNote {
+  color: var(--brand-green);
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+}

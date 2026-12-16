@@ -1,0 +1,74 @@
+/* src/app/checkout/page.module.css */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 3.25rem 1.5rem 5rem;
+  min-height: 60vh;
+}
+
+.pageTitle {
+  margin: 0 0 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-serif), Georgia, serif;
+  color: var(--brand-green);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.loadingState {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.emptyState {
+  max-width: 620px;
+  margin: 2rem auto;
+  padding: 3.5rem 2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--warm-sand);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.emptyState p {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--text-muted);
+}
+
+.emptyLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--brand-green);
+  border-radius: 999px;
+  background: var(--brand-green);
+  color: var(--soft-alabaster);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.emptyLink:is(:hover, :focus-visible, :active) {
+  background: var(--brand-moss);
+  border-color: var(--brand-moss);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 2rem 1rem 3.5rem;
+  }
+
+  .pageTitle {
+    margin-bottom: 1.25rem;
+  }
+}

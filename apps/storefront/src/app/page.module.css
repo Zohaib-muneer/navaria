@@ -1,0 +1,66 @@
+.homePage {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.offerStrip {
+  background-color: var(--warm-sand);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.15rem 1.5rem;
+}
+
+.offerStripInner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.offerItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--charcoal-green);
+}
+
+.offerIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--soft-alabaster);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  color: var(--brand-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.offerTitle {
+  display: block;
+  font-weight: 600;
+  color: var(--brand-green);
+  line-height: 1.2;
+}
+
+.offerSub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .offerStripInner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .offerStripInner {
+    grid-template-columns: 1fr;
+  }
+}

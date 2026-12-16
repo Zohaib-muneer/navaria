@@ -1,0 +1,119 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.empty {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--brand-green-tint);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.shopLink {
+  display: inline-block;
+  margin-top: 0.85rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.orderCard {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  box-shadow: 0 8px 22px rgba(27, 67, 50, 0.05);
+}
+
+.orderHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(90deg, rgba(197, 160, 89, 0.1), transparent);
+}
+
+.orderNumber {
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.orderMeta {
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  color: #57534e;
+}
+
+.status {
+  align-self: center;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold-tint);
+  border-radius: 999px;
+  background-color: rgba(197, 160, 89, 0.12);
+  color: var(--brand-green-deep);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.thumb {
+  object-fit: cover;
+  border: 1px solid rgba(28, 25, 23, 0.1);
+}
+
+.itemInfo {
+  flex: 1;
+}
+
+.itemTitle {
+  color: #1c1917;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.itemTitle:hover {
+  text-decoration: underline;
+}
+
+.itemSub {
+  font-size: 0.84rem;
+  color: #57534e;
+}
+
+.itemPrice {
+  font-weight: 500;
+  color: #1c1917;
+}
+
+.orderFooter {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid rgba(28, 25, 23, 0.08);
+  font-size: 0.9rem;
+  color: #44403c;
+}

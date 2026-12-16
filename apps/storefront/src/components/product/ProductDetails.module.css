@@ -1,0 +1,289 @@
+.grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.75rem;
+  align-items: start;
+}
+
+.visualColumn {
+  position: sticky;
+  top: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stageCard {
+  background-color: var(--warm-sand);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.stageBadge {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.15rem;
+  background-color: var(--brand-green);
+  color: var(--burnished-gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+
+.stageOilTag {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--brand-green);
+  font-weight: 600;
+  background-color: var(--soft-alabaster);
+  border: 1px solid var(--border-subtle);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+}
+
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.kickerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.concentrationPill {
+  background-color: var(--warm-sand);
+  color: var(--brand-green);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  line-height: 1.08;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--text-muted);
+}
+
+.priceBlock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.85rem 1.15rem;
+  background-color: var(--warm-sand);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.priceNow {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--brand-green);
+}
+
+.priceWas {
+  font-size: 1.05rem;
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.saveChip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--brand-moss);
+  color: var(--soft-alabaster);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+.variantsLabel {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand-green);
+  margin-bottom: 0.55rem;
+}
+
+.variantsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+
+.variantBtn {
+  text-align: left;
+  background-color: var(--soft-alabaster);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.variantBtnActive {
+  background-color: var(--warm-sand);
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 1px var(--burnished-gold);
+}
+
+.variantTitle {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--brand-green);
+}
+
+.variantPrice {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.purchaseRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.qtyBox {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background-color: var(--soft-alabaster);
+  padding: 0.25rem;
+}
+
+.qtyBtn {
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
+  color: var(--brand-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qtyVal {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.addBtn {
+  flex: 1;
+  min-width: 220px;
+  background-color: var(--brand-green);
+  color: var(--soft-alabaster);
+  border: 1px solid var(--brand-green);
+  border-radius: 999px;
+  padding: 0.95rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  transition: background-color 0.2s ease;
+}
+
+.addBtn:is(:hover, :focus-visible, :active) {
+  background-color: var(--brand-moss);
+  border-color: var(--brand-moss);
+}
+
+.storyBox {
+  background-color: var(--soft-alabaster);
+  border-left: 3px solid var(--burnished-gold);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.92rem;
+}
+
+.storyBox strong {
+  display: block;
+  color: var(--brand-green);
+  margin-bottom: 0.25rem;
+}
+
+.pairedCard {
+  background: linear-gradient(135deg, var(--brand-green), var(--brand-moss));
+  color: var(--soft-alabaster);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid rgba(197, 160, 89, 0.5);
+}
+
+.pairedCard span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--burnished-gold);
+  font-weight: 700;
+}
+
+.pairedCard h4 {
+  margin: 0.2rem 0;
+  color: var(--soft-alabaster);
+  font-size: 1.2rem;
+}
+
+.pairedCard p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(250, 248, 245, 0.82);
+}
+
+.pairedLink {
+  background-color: var(--burnished-gold);
+  color: var(--charcoal-green);
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.storeCheck {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .visualColumn {
+    position: static;
+  }
+}

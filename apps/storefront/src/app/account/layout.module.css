@@ -1,0 +1,41 @@
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.content {
+  padding: 2rem;
+  min-width: 0;
+  border: 1px solid rgba(197, 160, 89, 0.24);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(197, 160, 89, 0.055), transparent 24rem),
+    rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 18px 45px rgba(27, 67, 50, 0.08),
+    inset 0 1px rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 860px) {
+  .container {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .content {
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+  }
+}
