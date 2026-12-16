@@ -1,0 +1,233 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  customer
+  vip
+  admin
+}
+
+enum OrderStatus {
+  pending
+  processing
+  shipped
+  delivered
+  cancelled
+}
+
+enum MlLedgerReason {
+  INITIAL_BATCH
+  RESTOCK
+  SALE_DEDUCTION
+  DAMAGE_LOSS
+  MANUAL_ADJUSTMENT
+}
+
+enum WorkerJobStatus {
+  queued
+  processing
+  completed
+  failed
+}
+
+model User {
+  id                      String   @id @default(cuid())
+  name                    String
+  email                   String   @unique
+  passwordHash            String
+  phone                   String?
+  role                    UserRole @default(customer)
+  preferredFamilies       String[] @default([])
+  concentrationPreference String?
+  signatureNotes          String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  addresses Address[]
+  wishlist  WishlistItem[]
+  orders    Order[]
+}
+
+model Address {
+  id            String  @id @default(cuid())
+  userId        String
+  label         String
+  recipientName String
+  phone         String
+  line1         String
+  line2         String?
+  city          String
+  postalCode    String
+  country       String
+  isDefault     Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Product {
+  id                  String                       @id @default(cuid())
+  slug                String                       @unique
+  title               String
+  subtitle            String
+  description         String
+  concentration       String
+  scentFamily         String
+  topNotes            String[]                     @default([])
+  heartNotes          String[]                     @default([])
+  baseNotes           String[]                     @default([])
+  longevityHours      Int                          @default(8)
+  sillage             String                       @default("Moderate")
+  imageUrl            String
+  stockMl             Int                          @default(0)
+  lowStockThresholdMl Int                          @default(500)
+  isActive            Boolean                      @default(true)
+  storefrontData      Json?
+  embedding           Unsupported("vector(384)")?
+  createdAt           DateTime                     @default(now())
+  updatedAt           DateTime                     @updatedAt
+
+  variants  ProductVariant[]
+  ledger    MlInventoryLedger[]
+  wishlist  WishlistItem[]
+  orderRows OrderItem[]
+}
+
+model ProductVariant {
+  id        String  @id @default(cuid())
+  productId String
+  sku       String  @unique
+  sizeLabel String
+  volumeMl  Int
+  price     Float
+  compareAtPrice Float?
+  isDefault Boolean @default(false)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model MlInventoryLedger {
+  id             String         @id @default(cuid())
+  productId      String
+  deltaMl        Int
+  balanceAfterMl Int
+  reason         MlLedgerReason
+  referenceId    String?
+  note           String?
+  createdAt      DateTime       @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, createdAt])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  orderNumber   String      @unique
+  userId        String?
+  customerEmail String
+  customerName  String
+  status        OrderStatus @default(pending)
+  subtotal      Float
+  shipping      Float
+  paymentFee    Float       @default(0)
+  discount      Float       @default(0)
+  total         Float
+  promoCode     String?
+  paymentMethod String
+  shippingCity  String
+  shippingLine1 String
+  shippingPhone String
+  shippingPostalCode String
+  shippingCountry String
+  paymentReference String?
+  paymentInstructions String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  user  User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items OrderItem[]
+
+  @@index([userId, createdAt])
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+  slug      String
+  title     String
+  imageUrl  String
+  sizeLabel String
+  volumeMl  Int
+  quantity  Int
+  unitPrice Float
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+}
+
+model Promotion {
+  id              String    @id @default(cuid())
+  code            String    @unique
+  description     String
+  discountPercent Int
+  minSubtotal     Float     @default(0)
+  isActive        Boolean   @default(true)
+  expiresAt       DateTime?
+  createdAt       DateTime  @default(now())
+}
+
+model ContentBlock {
+  key       String   @id
+  title     String
+  body      String
+  metadata  Json?
+  updatedAt DateTime @updatedAt
+}
+
+model SommelierLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  queryText    String
+  matchedSlugs String[] @default([])
+  createdAt    DateTime @default(now())
+}
+
+model WorkerJob {
+  id          String          @id @default(cuid())
+  type        String
+  payload     Json
+  status      WorkerJobStatus @default(queued)
+  attempts    Int             @default(0)
+  lastError   String?
+  runAt       DateTime        @default(now())
+  createdAt   DateTime        @default(now())
+  completedAt DateTime?
+
+  @@index([status, runAt])
+}

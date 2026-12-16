@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: navaria-postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: navaria
+      POSTGRES_PASSWORD: navaria_dev_password
+      POSTGRES_DB: navaria
+    volumes:
+      - navaria_pgdata:/var/lib/postgresql/data
+
+volumes:
+  navaria_pgdata:

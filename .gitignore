@@ -1,0 +1,11 @@
+**/node_modules/
+**/dist/
+**/.next/
+**/.open-next/
+**/.wrangler/
+**/coverage/
+**/generated/prisma/
+**/.env
+**/.env.*
+!**/.env.example
+*.log
