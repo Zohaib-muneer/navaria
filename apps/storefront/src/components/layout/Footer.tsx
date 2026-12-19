@@ -1,31 +1,35 @@
-import Link from 'next/link';
-import { Mail, Phone, Clock, MapPin } from 'lucide-react';
-import styles from './Footer.module.css';
-import { STORE_INFO, STORE_LOCATIONS } from '@/data/products';
-import CurrentYear from './CurrentYear';
+"use client";
+
+import Link from "next/link";
+import { Mail, Phone, Clock, MapPin } from "lucide-react";
+import styles from "./Footer.module.css";
+import CurrentYear from "./CurrentYear";
+import { useStorefrontConfig } from "./StorefrontConfigProvider";
 
 export default function Footer() {
+  const config = useStorefrontConfig();
+
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div>
-          <h2 className={styles.brandTitle}>NAVARIA</h2>
+          <h2 className={styles.brandTitle}>{config.brandName}</h2>
           <p className={styles.brandCopy}>
             Small-batch Eau de Parfums, 100% pure alcohol-free attar oils, and bespoke
             layering rituals steeped in botanical heritage.
           </p>
           <div className={styles.contactList}>
-            <a href={`mailto:${STORE_INFO.email}`} className={styles.contactRow}>
+            <a href={`mailto:${config.supportEmail}`} className={styles.contactRow}>
               <Mail size={15} />
-              <span>{STORE_INFO.email}</span>
+              <span>{config.supportEmail}</span>
             </a>
-            <a href="tel:+923008456621" className={styles.contactRow}>
+            <a href={`tel:${config.supportPhone.replaceAll(" ", "")}`} className={styles.contactRow}>
               <Phone size={15} />
-              <span>WhatsApp &amp; Concierge: {STORE_INFO.whatsapp}</span>
+              <span>WhatsApp &amp; Concierge: {config.supportPhone}</span>
             </a>
             <span className={styles.contactRow}>
               <Clock size={15} />
-              <span>{STORE_INFO.supportHours}</span>
+              <span>{config.supportHours}</span>
             </span>
           </div>
         </div>
@@ -75,7 +79,7 @@ export default function Footer() {
 
         <div>
           <h3 className={styles.colTitle}>Boutique Salons</h3>
-          {STORE_LOCATIONS.map((loc) => (
+          {config.locations.map((loc) => (
             <div key={loc.id} className={styles.locationCard}>
               <strong>
                 <MapPin size={13} style={{ display: 'inline', marginRight: 4 }} />
@@ -92,7 +96,7 @@ export default function Footer() {
 
       <div className={styles.bottomBar}>
         <span>
-          © <CurrentYear /> Navaria Fragrances. All rights reserved.
+          © <CurrentYear /> {config.brandName}. All rights reserved.
         </span>
         <span className={styles.goldNote}>
           Use Code NAVARIA15 (15% Off) • Complimentary Sample Over Rs 110

@@ -66,7 +66,10 @@ export class AdminService {
         orderCount,
         customerCount,
         productCount: products.length,
-        variantCount: products.reduce((sum, product) => sum + product._count.variants, 0),
+        variantCount: products.reduce(
+          (sum, product) => sum + product._count.variants,
+          0
+        ),
         lowMlStockCount: lowMlStock.length,
         pendingOrderCount,
         queuedWorkerJobs: queuedJobs,
@@ -114,6 +117,7 @@ export class AdminService {
       const existing = await tx.product.findUnique({
         where: { slug: dto.slug },
       });
+
       const storefrontData = {
         category: dto.category,
         pricingTier: dto.pricingTier,
@@ -139,15 +143,20 @@ export class AdminService {
           inStock: variant.inStock,
         })),
       } satisfies Prisma.InputJsonObject;
-      const variants = dto.variants.map((variant, index) => ({
-        sku: `NV-${dto.slug.toUpperCase().replace(/[^A-Z0-9]+/g, "-")}-${index + 1}`,
-        sizeLabel: variant.label,
-        volumeMl: Number.parseInt(variant.volume, 10),
-        price: variant.price,
-        compareAtPrice: variant.compareAtPrice ?? null,
-        isDefault: index === 0,
-      }));
-      const productData = {
+
+      const variants = dto.variants.map((variant, index) => {
+        const parsedVolume = Number.parseInt(variant.volume, 10);
+        return {
+          sku: `NV-${dto.slug.toUpperCase().replace(/[^A-Z0-9]+/g, "-")}-${index + 1}`,
+          sizeLabel: variant.label,
+          volumeMl: Number.isFinite(parsedVolume) && parsedVolume > 0 ? parsedVolume : 50,
+          price: variant.price,
+          compareAtPrice: variant.compareAtPrice ?? null,
+          isDefault: index === 0,
+        };
+      });
+
+      const baseProductData = {
         slug: dto.slug,
         title: dto.title,
         subtitle: dto.subtitle,
@@ -164,20 +173,26 @@ export class AdminService {
         lowStockThresholdMl: dto.lowStockThresholdMl,
         isActive: dto.stockMl > 0,
         storefrontData,
-        variants: {
-          deleteMany: {},
-          create: variants,
-        },
       };
+
       const product = existing
         ? await tx.product.update({
             where: { id: existing.id },
-            data: productData,
+            data: {
+              ...baseProductData,
+              variants: {
+                deleteMany: {},
+                create: variants,
+              },
+            },
             include: { variants: true },
           })
         : await tx.product.create({
             data: {
-              ...productData,
+              ...baseProductData,
+              variants: {
+                create: variants,
+              },
               ledger: {
                 create: {
                   deltaMl: dto.stockMl,
@@ -313,7 +328,10 @@ export class AdminService {
         select: { metadata: true },
       }),
       this.prisma.promotion.findMany({
-        where: { isActive: true, OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] },
+        where: {
+          isActive: true,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+        },
         orderBy: { createdAt: "desc" },
         select: { code: true, description: true, discountPercent: true },
       }),
@@ -322,6 +340,12 @@ export class AdminService {
     return {
       settings: parsed.success
         ? {
+            brandName: parsed.data.brandName,
+            tagline: parsed.data.tagline,
+            supportEmail: parsed.data.supportEmail,
+            supportPhone: parsed.data.supportPhone,
+            supportHours: parsed.data.supportHours,
+            locations: parsed.data.locations,
             freeShippingThreshold: parsed.data.freeShippingThreshold,
             freeSampleThreshold: parsed.data.freeSampleThreshold,
             paymentMethods: parsed.data.paymentMethods,

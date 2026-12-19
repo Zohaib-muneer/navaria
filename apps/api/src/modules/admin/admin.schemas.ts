@@ -44,7 +44,7 @@ export const UpsertProductSchema = z.object({
   baseNotes: z.array(z.string()).default([]),
   longevityHours: z.number().int().min(1).max(48).default(8),
   sillage: z.string().default("Moderate"),
-  imageUrl: z.string().min(1),
+  imageUrl: z.string().min(1).max(1_000_000),
   imageAlt: z.string().min(1),
   imageCredit: z.string().optional(),
   featured: z.boolean().default(false),

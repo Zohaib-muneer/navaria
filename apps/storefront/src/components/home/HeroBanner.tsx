@@ -7,8 +7,10 @@ import styles from './HeroBanner.module.css';
 import { getAvailableProducts, getAvailableVariants } from '@/data/products';
 import ProductImage from '@/components/product/ProductImage';
 import { OPEN_SOMMELIER_EVENT } from '@/components/layout/Navbar';
+import { useStorefrontConfig } from '@/components/layout/StorefrontConfigProvider';
 
 export default function HeroBanner() {
+  const config = useStorefrontConfig();
   const PRODUCTS = getAvailableProducts();
   const featuredDeal =
     PRODUCTS.find((p) => p.slug === 'royal-layering-duo-deal') ?? PRODUCTS[0];
@@ -25,7 +27,7 @@ export default function HeroBanner() {
         >
           <span className={styles.eyebrow}>
             <Sparkles size={14} />
-            Navaria Fragrances • Autumn Reserve Collection
+            {config.brandName} • Autumn Reserve Collection
           </span>
           <h1 className={styles.title}>
             Botanical Parfums &amp; <em>Pure Attar Oils</em> Steeped in Heritage
@@ -64,8 +66,8 @@ export default function HeroBanner() {
               <span>Off Seasonal &amp; Duo Deals</span>
             </div>
             <div className={styles.statItem}>
-              <strong>3 Boutiques</strong>
-              <span>Lahore • Karachi • Islamabad</span>
+              <strong>{config.locations.length} Boutiques</strong>
+              <span>{config.locations.map((location) => location.city).join(' • ')}</span>
             </div>
           </div>
         </motion.div>

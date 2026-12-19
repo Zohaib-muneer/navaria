@@ -208,13 +208,23 @@ export async function POST(request: Request) {
         services: operation.location.services ?? [],
         isFlagship: operation.location.isFlagship ?? false,
       };
-      settings.locations.push(location);
+      const locationIndex = settings.locations.findIndex(
+        (savedLocation) => savedLocation.id === location.id
+      );
+      if (locationIndex >= 0) {
+        settings.locations[locationIndex] = location;
+      } else {
+        settings.locations.push(location);
+      }
       const upstream = await saveSettings(request, settings);
       const payload: unknown = await upstream.json();
       if (!upstream.ok) {
         return NextResponse.json(payload, { status: upstream.status });
       }
-      return NextResponse.json({ location }, { status: 201 });
+      return NextResponse.json(
+        { location },
+        { status: locationIndex >= 0 ? 200 : 201 }
+      );
     }
 
     const payment = settings.paymentMethods.find(

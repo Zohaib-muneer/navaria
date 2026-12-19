@@ -1,8 +1,12 @@
+"use client";
+
 import { MapPin, Phone, Clock, Droplets } from 'lucide-react';
 import styles from './CraftStory.module.css';
-import { STORE_INFO, STORE_LOCATIONS } from '@/data/products';
+import { useStorefrontConfig } from '@/components/layout/StorefrontConfigProvider';
 
 export default function CraftStory() {
+  const config = useStorefrontConfig();
+
   return (
     <section id="craft" className={styles.section}>
       <div className={styles.inner}>
@@ -55,13 +59,13 @@ export default function CraftStory() {
             <strong>Direct Concierge &amp; Custom Orders</strong>
             <span>
               <Droplets size={13} style={{ display: 'inline', marginRight: 5 }} />
-              {STORE_INFO.email} • WhatsApp: {STORE_INFO.whatsapp}
+              {config.supportEmail} • WhatsApp: {config.supportPhone}
             </span>
           </div>
         </div>
 
         <div className={styles.storeGrid}>
-          {STORE_LOCATIONS.map((store) => (
+          {config.locations.map((store) => (
             <article key={store.id} className={styles.storeCard}>
               <div className={styles.cityBadge}>
                 <span>{store.city}</span>

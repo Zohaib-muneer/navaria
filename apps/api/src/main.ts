@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
+import { json } from 'express';
 import { AppModule, ObserveInstrument } from './app.module.js';
 
 async function bootstrap() {
@@ -9,7 +10,9 @@ async function bootstrap() {
 
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
+    bodyParser: false,
   });
+  app.use(json({ limit: '2mb' }));
 
   app.enableCors({
     origin: process.env.FRONTEND_ORIGIN || 'http://localhost:3000',

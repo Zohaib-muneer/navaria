@@ -23,6 +23,7 @@ import styles from './Navbar.module.css';
 import { UserMenu } from '@/components/layout/UserMenu';
 import { useCartStore } from '@/store/useCartStore';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useStorefrontConfig } from './StorefrontConfigProvider';
 
 export const OPEN_SOMMELIER_EVENT = 'navaria:open-sommelier';
 
@@ -42,6 +43,7 @@ interface NavariaBottleLogoProps {
   variant?: 'navbar' | 'hero' | 'footer';
   surface?: 'light' | 'dark';
   showTagline?: boolean;
+  brandName?: string;
 }
 
 const NAVBAR_MIST_DROPLETS = [
@@ -81,6 +83,7 @@ export function NavariaBottleLogo({
   variant = 'navbar',
   surface = 'light',
   showTagline = true,
+  brandName = 'Navaria',
 }: NavariaBottleLogoProps) {
   const uid = useId().replace(/:/g, '');
   const [sprayBurstId, setSprayBurstId] = useState(0);
@@ -424,7 +427,7 @@ export function NavariaBottleLogo({
             isNavbar ? styles.primaryNavbar : styles.primaryFull
           } ${isDark ? styles.primaryDark : ''}`}
         >
-          NAVARIA
+          {brandName.toUpperCase()}
           <motion.span
             key={`sheen-${sprayBurstId}`}
             className={styles.textMistSheen}
@@ -827,6 +830,7 @@ const OIL_MENU: MegaItem[] = [
 ];
 
 export default function Navbar() {
+  const config = useStorefrontConfig();
   const pathname = usePathname();
   const router = useRouter();
   const isClient = useIsClient();
@@ -948,10 +952,15 @@ export default function Navbar() {
             <Link
               href="/"
               className={styles.brandLink}
-              aria-label="Navaria Fragrances Home"
+              aria-label={`${config.brandName} Home`}
               onClick={() => setClickedKey('home')}
             >
-              <NavariaBottleLogo variant="navbar" surface="light" showTagline />
+              <NavariaBottleLogo
+                variant="navbar"
+                surface="light"
+                showTagline
+                brandName={config.brandName}
+              />
             </Link>
 
             <div className={styles.navLinks}>

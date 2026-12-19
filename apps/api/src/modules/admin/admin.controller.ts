@@ -3,6 +3,8 @@ import {
   Controller,
   Delete,
   Get,
+  InternalServerErrorException,
+  Logger,
   NotFoundException,
   Patch,
   Post,
@@ -31,6 +33,8 @@ import { AdminService } from "./admin.service.js";
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles("admin")
 export class AdminController {
+  private readonly logger = new Logger(AdminController.name);
+
   constructor(private readonly adminService: AdminService) {}
 
   @Get("overview")
@@ -71,7 +75,19 @@ export class AdminController {
     @Body(new ZodValidationPipe(UpsertProductSchema))
     dto: z.infer<typeof UpsertProductSchema>
   ) {
-    return this.adminService.createOrUpdateProduct(dto);
+    return this.adminService.createOrUpdateProduct(dto).catch((error: unknown) => {
+      const details =
+        error instanceof Error ? error.message : "Unknown product save error.";
+      this.logger.error(
+        `Product save failed: ${details}`,
+        error instanceof Error ? error.stack : undefined
+      );
+      throw new InternalServerErrorException(
+        process.env.NODE_ENV === "production"
+          ? "Unable to save product."
+          : details
+      );
+    });
   }
 
   @Patch("products")

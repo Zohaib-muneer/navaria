@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CartDrawer from '@/components/layout/CartDrawer';
 import ScentSommelierDrawer from '@/components/ai/ScentSommelierDrawer';
+import { StorefrontConfigProvider } from '@/components/layout/StorefrontConfigProvider';
 
 const cormorant = localFont({
   src: '../../public/fonts/cormorant-garamond-latin.woff2',
@@ -39,13 +40,15 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body>
-        <div className={styles.appShell}>
-          <Navbar />
-          <main className={styles.mainContent}>{children}</main>
-          <Footer />
-          <CartDrawer />
-          <ScentSommelierDrawer />
-        </div>
+        <StorefrontConfigProvider>
+          <div className={styles.appShell}>
+            <Navbar />
+            <main className={styles.mainContent}>{children}</main>
+            <Footer />
+            <CartDrawer />
+            <ScentSommelierDrawer />
+          </div>
+        </StorefrontConfigProvider>
       </body>
     </html>
   );

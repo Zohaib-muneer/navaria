@@ -1,10 +1,11 @@
-import { Droplets, Sparkles, Tag, MapPin } from 'lucide-react';
+import { Droplets, Sparkles, Tag } from 'lucide-react';
 import styles from './page.module.css';
 import HeroBanner from '@/components/home/HeroBanner';
 import ProductRail from '@/components/home/ProductRail';
 import CraftStory from '@/components/home/CraftStory';
 import DiscoveryBanner from '@/components/home/DiscoveryBanner';
 import { getServerBackendProducts } from '@/lib/backend-api';
+import SalonSummary from '@/components/home/SalonSummary';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,15 +55,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className={styles.offerItem}>
-            <span className={styles.offerIcon}>
-              <MapPin size={17} />
-            </span>
-            <div>
-              <span className={styles.offerTitle}>3 Flagship Salons</span>
-              <span className={styles.offerSub}>Lahore • Karachi • Islamabad</span>
-            </div>
-          </div>
+          <SalonSummary />
         </div>
       </section>
 
