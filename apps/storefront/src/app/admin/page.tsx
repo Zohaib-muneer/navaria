@@ -364,11 +364,10 @@ export default function AdminPage() {
     const name = productDraft.name.trim() || "New Product";
     const slug =
       productDraft.slug.trim() ||
-      `${
-        name
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") || "new-product"
+      `${name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "new-product"
       }-${crypto.randomUUID().slice(0, 8)}`;
     const boundedNumber = (
       value: number,
@@ -405,34 +404,34 @@ export default function AdminPage() {
       },
       image: productDraft.image.src
         ? {
-            ...productDraft.image,
-            alt: productDraft.image.alt.trim() || `${name} product image`,
-          }
+          ...productDraft.image,
+          alt: productDraft.image.alt.trim() || `${name} product image`,
+        }
         : {
-            src: makeProductPlaceholderImage(name),
-            alt: `${name} product image placeholder`,
-          },
+          src: makeProductPlaceholderImage(name),
+          alt: `${name} product image placeholder`,
+        },
       variants:
         productDraft.variants.length > 0
           ? productDraft.variants.map((variant, index) => ({
-              ...variant,
-              label: variant.label.trim() || `Variant ${index + 1}`,
-              volume: /^\d+/.test(variant.volume) ? variant.volume : "50ml",
-              price: boundedNumber(variant.price, 100, 0.01),
-              compareAtPrice:
-                variant.compareAtPrice && variant.compareAtPrice > 0
-                  ? variant.compareAtPrice
-                  : undefined,
-            }))
+            ...variant,
+            label: variant.label.trim() || `Variant ${index + 1}`,
+            volume: /^\d+/.test(variant.volume) ? variant.volume : "50ml",
+            price: boundedNumber(variant.price, 100, 0.01),
+            compareAtPrice:
+              variant.compareAtPrice && variant.compareAtPrice > 0
+                ? variant.compareAtPrice
+                : undefined,
+          }))
           : [
-              {
-                id: `variant-${crypto.randomUUID().slice(0, 8)}`,
-                label: "50ml Signature Flacon",
-                volume: "50ml",
-                price: 100,
-                inStock: true,
-              },
-            ],
+            {
+              id: `variant-${crypto.randomUUID().slice(0, 8)}`,
+              label: "50ml Signature Flacon",
+              volume: "50ml",
+              price: 100,
+              inStock: true,
+            },
+          ],
     };
 
     try {
@@ -764,9 +763,8 @@ export default function AdminPage() {
       {toast && (
         <div
           role="status"
-          className={`${styles.toast} ${
-            toast.type === "error" ? styles.toastError : styles.toastSuccess
-          }`}
+          className={`${styles.toast} ${toast.type === "error" ? styles.toastError : styles.toastSuccess
+            }`}
         >
           {toast.type === "success" ? <Check size={16} /> : <X size={16} />}
           <span>{toast.message}</span>
@@ -788,17 +786,16 @@ export default function AdminPage() {
             item.id === "orders"
               ? overview?.metrics.pendingOrders
               : item.id === "products"
-              ? products.length
-              : item.id === "customers"
-              ? customers.length
-              : undefined;
+                ? products.length
+                : item.id === "customers"
+                  ? customers.length
+                  : undefined;
           return (
             <button
               key={item.id}
               type="button"
-              className={`${styles.tab} ${
-                tab === item.id ? styles.tabActive : ""
-              }`}
+              className={`${styles.tab} ${tab === item.id ? styles.tabActive : ""
+                }`}
               onClick={() => setTab(item.id)}
             >
               <Icon size={16} strokeWidth={1.8} />
@@ -910,9 +907,8 @@ export default function AdminPage() {
                       <td>{order.shippingCity}</td>
                       <td>
                         <span
-                          className={`${styles.status} ${
-                            styles[`status_${order.status}`] ?? ""
-                          }`}
+                          className={`${styles.status} ${styles[`status_${order.status}`] ?? ""
+                            }`}
                         >
                           {order.status}
                         </span>
@@ -951,9 +947,8 @@ export default function AdminPage() {
               <button
                 key={status}
                 type="button"
-                className={`${styles.filterPill} ${
-                  orderStatusFilter === status ? styles.filterPillActive : ""
-                }`}
+                className={`${styles.filterPill} ${orderStatusFilter === status ? styles.filterPillActive : ""
+                  }`}
                 onClick={() => setOrderStatusFilter(status)}
               >
                 {status === "all" ? "All Orders" : status}
@@ -1605,11 +1600,11 @@ export default function AdminPage() {
                             variants: productDraft.variants.map((item, i) =>
                               i === index
                                 ? {
-                                    ...item,
-                                    compareAtPrice: event.target.value
-                                      ? Number(event.target.value)
-                                      : undefined,
-                                  }
+                                  ...item,
+                                  compareAtPrice: event.target.value
+                                    ? Number(event.target.value)
+                                    : undefined,
+                                }
                                 : item
                             ),
                           })
@@ -1689,9 +1684,8 @@ export default function AdminPage() {
                 <button
                   key={cat}
                   type="button"
-                  className={`${styles.filterPill} ${
-                    productCategoryFilter === cat ? styles.filterPillActive : ""
-                  }`}
+                  className={`${styles.filterPill} ${productCategoryFilter === cat ? styles.filterPillActive : ""
+                    }`}
                   onClick={() => setProductCategoryFilter(cat)}
                 >
                   {cat === "all" ? "All" : cat}
@@ -1765,13 +1759,13 @@ export default function AdminPage() {
                               current.map((item) =>
                                 item.slug === product.slug
                                   ? {
-                                      ...item,
-                                      variants: item.variants.map((entry) =>
-                                        entry.id === variant.id
-                                          ? { ...entry, price }
-                                          : entry
-                                      ),
-                                    }
+                                    ...item,
+                                    variants: item.variants.map((entry) =>
+                                      entry.id === variant.id
+                                        ? { ...entry, price }
+                                        : entry
+                                    ),
+                                  }
                                   : item
                               )
                             );
@@ -1850,9 +1844,8 @@ export default function AdminPage() {
                 <button
                   key={role}
                   type="button"
-                  className={`${styles.filterPill} ${
-                    customerRoleFilter === role ? styles.filterPillActive : ""
-                  }`}
+                  className={`${styles.filterPill} ${customerRoleFilter === role ? styles.filterPillActive : ""
+                    }`}
                   onClick={() => setCustomerRoleFilter(role)}
                 >
                   {role === "all" ? "All Tiers" : role}
@@ -2627,11 +2620,11 @@ export default function AdminPage() {
                         variants: editingProduct.variants.map((item, i) =>
                           i === index
                             ? {
-                                ...item,
-                                compareAtPrice: event.target.value
-                                  ? Number(event.target.value)
-                                  : undefined,
-                              }
+                              ...item,
+                              compareAtPrice: event.target.value
+                                ? Number(event.target.value)
+                                : undefined,
+                            }
                             : item
                         ),
                       })
@@ -2731,9 +2724,8 @@ export default function AdminPage() {
               <div>
                 <span>Status</span>
                 <strong
-                  className={`${styles.status} ${
-                    styles[`status_${selectedOrder.status}`] ?? ""
-                  }`}
+                  className={`${styles.status} ${styles[`status_${selectedOrder.status}`] ?? ""
+                    }`}
                 >
                   {selectedOrder.status}
                 </strong>
